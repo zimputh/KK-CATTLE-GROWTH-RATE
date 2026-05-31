@@ -4,8 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculus in Animal Husbandry: KK Cattle Growth Rate</title>
+    
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased">
 
@@ -26,7 +35,7 @@
         
         <div class="lg:col-span-1 space-y-6">
             
-            <section class="bg-white p-5 rounded-xl shadow-xs border border-gray-100">
+            <section class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
                 <h2 class="text-lg font-bold text-emerald-800 mb-2 border-b pb-2 border-gray-100">The Bioscience Problem</h2>
                 <p class="text-sm text-gray-600 leading-relaxed mb-3">
                     In beef production, understanding the <strong>Average Daily Gain (ADG)</strong> is critical for profitability. Cattle grow rapidly initially, but their growth rate peaks and then slows down as they approach mature weight. 
@@ -36,7 +45,7 @@
                 </p>
             </section>
 
-            <section class="bg-white p-5 rounded-xl shadow-xs border border-gray-100">
+            <section class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
                 <h2 class="text-lg font-bold text-emerald-800 mb-2 border-b pb-2 border-gray-100">Mathematical Model</h2>
                 <p class="text-xs text-gray-500 mb-4">Based on Sigmoidal Growth curves typical for Malaysian KK Cattle.</p>
                 
@@ -44,7 +53,7 @@
                     <div class="bg-emerald-50 p-3 rounded-lg">
                         <span class="block text-xs font-semibold text-emerald-700 uppercase">Weight Function $f(x)$</span>
                         <div class="font-mono text-center my-2 text-base font-bold text-gray-800">
-                            $f(x) = \frac{300}{1 + 9e^{-0.15x}}$
+                            $$f(x) = \frac{300}{1 + 9e^{-0.15x}}$$
                         </div>
                         <p class="text-xs text-gray-600 mt-1">Yields total mass in kg where $x$ = age in months.</p>
                     </div>
@@ -52,7 +61,7 @@
                     <div class="bg-amber-50 p-3 rounded-lg">
                         <span class="block text-xs font-semibold text-amber-700 uppercase">Growth Rate Derivative $f'(x)$</span>
                         <div class="font-mono text-center my-2 text-base font-bold text-gray-800">
-                            $f'(x) = \frac{405e^{-0.15x}}{(1 + 9e^{-0.15x})^2}$
+                            $$f'(x) = \frac{405e^{-0.15x}}{(1 + 9e^{-0.15x})^2}$$
                         </div>
                         <p class="text-xs text-gray-600 mt-1">Calculates the instantaneous weight gain rate (kg/month) at month $x$.</p>
                     </div>
@@ -69,7 +78,7 @@
 
         <div class="lg:col-span-2 space-y-6">
             
-            <div class="bg-white p-5 rounded-xl shadow-xs border border-gray-100">
+            <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
                 <div class="flex justify-between items-center mb-4">
                     <div>
                         <h2 class="text-xl font-bold text-gray-800">Kedah-Kelantan Growth Curve</h2>
@@ -80,12 +89,12 @@
                     </span>
                 </div>
                 
-                <div class="relative min-h-[320px] w-full bg-linear-to-b from-gray-50 to-white p-2 rounded-lg border border-dashed border-gray-200">
+                <div class="relative min-h-[350px] w-full bg-gradient-to-b from-gray-50 to-white p-2 rounded-lg border border-dashed border-gray-200">
                     <canvas id="growthChart"></canvas>
                 </div>
             </div>
 
-            <div id="inspector-panel" class="bg-linear-to-r from-slate-800 to-slate-900 text-white p-6 rounded-xl shadow-md transition-all duration-300 transform border-l-4 border-amber-500">
+            <div id="inspector-panel" class="bg-gradient-to-r from-slate-800 to-slate-900 text-white p-6 rounded-xl shadow-lg border-l-4 border-amber-500">
                 <div id="prompt-message" class="text-center py-4">
                     <p class="text-amber-400 font-medium animate-pulse">💡 Click on a data point on the graph above to compute the biological rate of change!</p>
                 </div>
@@ -129,12 +138,10 @@
     <script>
         // 1. Math Evaluation Functions
         function getWeight(x) {
-            // f(x) = 300 / (1 + 9 * e^(-0.15 * x))
             return 300 / (1 + 9 * Math.exp(-0.15 * x));
         }
 
         function getGrowthRate(x) {
-            // f'(x) = (405 * e^(-0.15 * x)) / (1 + 9 * e^(-0.15 * x))^2
             const numerator = 405 * Math.exp(-0.15 * x);
             const denominator = Math.pow(1 + 9 * Math.exp(-0.15 * x), 2);
             return numerator / denominator;
@@ -161,7 +168,7 @@
                     {
                         label: 'Total Weight f(x) [kg]',
                         data: weightData,
-                        borderColor: '#047857', // emerald-700
+                        borderColor: '#047857', 
                         backgroundColor: 'rgba(4, 120, 87, 0.05)',
                         borderWidth: 3,
                         yAxisID: 'yWeight',
@@ -172,13 +179,13 @@
                     {
                         label: "Growth Rate f'(x) [kg/month]",
                         data: rateData,
-                        borderColor: '#d97706', // amber-600
+                        borderColor: '#d97706', 
                         backgroundColor: 'transparent',
                         borderWidth: 2,
                         borderDash: [5, 5],
                         yAxisID: 'yRate',
                         tension: 0.2,
-                        pointRadius: 0 // Keep line smooth without heavy cluttering
+                        pointRadius: 0 
                     }
                 ]
             },
@@ -186,7 +193,7 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 animation: {
-                    duration: 2000,
+                    duration: 1800,
                     easing: 'easeOutQuart'
                 },
                 interaction: {
@@ -196,7 +203,7 @@
                 plugins: {
                     legend: {
                         position: 'top',
-                        labels: { boxWidth: 20, font: { size: 12 } }
+                        labels: { font: { size: 12 } }
                     }
                 },
                 scales: {
@@ -218,11 +225,10 @@
                         position: 'right',
                         title: { display: true, text: 'Rate of Change (kg/Month)', font: { weight: 'bold', color: '#d97706' } },
                         min: 0,
-                        max: 20,
-                        grid: { drawOnChartArea: false } // Avoid grid lines overlapping
+                        max: 15,
+                        grid: { drawOnChartArea: false } 
                     }
                 },
-                // Handle click events to activate math derivative outputs
                 onClick: (e) => {
                     const points = growthChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
                     if (points.length > 0) {
@@ -238,21 +244,19 @@
         function updateAnalysisPanel(age) {
             const weight = getWeight(age);
             const rate = getGrowthRate(age);
-            const adg = (rate / 30.4).toFixed(3); // Conversion calculation to daily weight gain metric
+            const adg = (rate / 30.4).toFixed(3); 
 
-            // Generate contextual industry insights based on calculations
             let insight = "";
             if (age < 8) {
                 insight = `The calf is in its early rapid growth cycle. The current derivative is high at ${rate.toFixed(1)} kg/month (~${adg} kg/day). The biological systems are highly efficient at converting tropical forage and starters into skeletal muscle right now. Keep feed quality high.`;
             } else if (age >= 8 && age <= 16) {
-                insight = `The animal has reached its Inflection Point (roughly 14-15 months). The derivative graph has hit its peak. Growth efficiency is at its highest maximum velocity right now. This is your optimum resource window!`;
+                insight = `The animal is currently passing through its biological inflection point (mathematically at 14.6 months). The growth derivative curve has hit its absolute crest. Growth speed is at maximum velocity right now! This is your optimal assimilation window.`;
             } else if (age > 16 && age <= 24) {
-                insight = `The growth derivative is visibly decreasing (${rate.toFixed(1)} kg/month). The animal is still gaining mass, but at a diminishing return rate. It is transforming mostly into fat tissue storage rather than lean bone/muscle structure.`;
+                insight = `The growth derivative is visibly decreasing (${rate.toFixed(1)} kg/month). The animal is still gaining mass, but at a diminishing return rate. It is transforming mostly into fat tissue storage rather than lean muscle structure.`;
             } else {
-                insight = `The growth rate has dropped significantly to just ${rate.toFixed(1)} kg/month (~${adg} kg/day). The cattle has nearly plateaued near its mature mass ceiling of ~300kg. Continuing to provide high-cost feed concentrates beyond this point causes economic losses. Highly recommended market/slaughter threshold.`;
+                insight = `The growth rate has dropped significantly to just ${rate.toFixed(1)} kg/month (~${adg} kg/day). The cattle has nearly plateaued near its mature mass ceiling of ~300kg. Continuing to provide high-cost feed concentrates beyond this point causes economic losses. Highly recommended market target.`;
             }
 
-            // Manipulate HTML Elements
             document.getElementById('prompt-message').classList.add('hidden');
             document.getElementById('analysis-result').classList.remove('hidden');
             
